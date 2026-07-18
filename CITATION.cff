@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite GEOInsightLab and the associated doctoral thesis."
+title: "GEOInsightLab"
+type: software
+authors:
+  - family-names: "Machado"
+    given-names: "Roberto de Oliveira"
+version: "2.0.0"
+date-released: "2026-07-18"
+license: MIT
+repository-code: "https://github.com/RobertoOlivetree/geoinsightlab-explorer"
