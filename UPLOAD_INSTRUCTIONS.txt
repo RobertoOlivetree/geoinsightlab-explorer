@@ -1,0 +1,8 @@
+Upload these files to the repository root, preserving their paths:
+pages/1_Spatial_Explorer.py
+pages/6_Model_Performance.py
+utils/charts.py
+requirements.txt
+
+Commit message:
+Fix polygon maps and model validation
