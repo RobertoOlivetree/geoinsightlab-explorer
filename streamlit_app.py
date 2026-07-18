@@ -1,34 +1,30 @@
 import streamlit as st
-from utils.ui import configure_page
-from utils.loaders import load_data
 
-configure_page("Home")
-df = load_data()
-
-st.title("GEOInsightLab")
-st.subheader("Spatial Data Science and Explainable Artificial Intelligence")
-st.write(
-    "GEOInsightLab is an interactive scientific platform that reproduces the analytical workflow "
-    "developed in the doctoral research *Data Science in Spatial Literacy*. It combines spatial "
-    "exploration, clustering, urban attractiveness, supervised learning and explainable AI."
+st.set_page_config(
+    page_title="GEOInsightLab",
+    page_icon="🌍",
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
 
-c1,c2,c3,c4 = st.columns(4)
-c1.metric("Buildings", f"{len(df):,}")
-c2.metric("Parishes", df["designacao_simplificada"].nunique())
-c3.metric("Services recorded", f"{int(df['numero_servicos_proximos'].sum()):,}")
-c4.metric("Variables", len(df.columns))
+pages = {
+    "GEOInsightLab": [
+        st.Page("pages/01_Home.py", title="Home", icon="🏠", default=True),
+        st.Page("pages/02_Data_Exploration.py", title="Data Exploration", icon="🗺️"),
+    ],
+    "Spatial analysis": [
+        st.Page("pages/03_Spatial_Clustering.py", title="Spatial Clustering", icon="📊"),
+        st.Page("pages/04_Explainable_AI.py", title="Explainable AI", icon="🤖"),
+        st.Page("pages/05_15_Minute_City.py", title="15-Minute City", icon="🚶"),
+        st.Page("pages/06_Supervised_Learning.py", title="Supervised Learning", icon="📈"),
+        st.Page("pages/07_Urban_Attractiveness.py", title="Urban Attractiveness", icon="🌆"),
+        st.Page("pages/08_Spatial_Diagnostics.py", title="Spatial Diagnostics", icon="🧭"),
+    ],
+    "Project": [
+        st.Page("pages/09_Methodology.py", title="Methodology", icon="🧪"),
+        st.Page("pages/10_About.py", title="About", icon="ℹ️"),
+    ],
+}
 
-st.markdown("### Scientific workflow")
-st.markdown(
-    "**1. Explore data → 2. Identify spatial patterns → 3. Compare clustering algorithms → "
-    "4. Construct an attractiveness index → 5. Explain model predictions.**"
-)
-
-st.info("Use the page menu on the left to open each analytical module.")
-
-st.markdown("### Data scope")
-st.write(
-    "The current release uses the Porto case-study dataset included in the repository. The platform "
-    "does not introduce walking-speed scenarios or other variables outside the thesis workflow."
-)
+page = st.navigation(pages, position="sidebar", expanded=True)
+page.run()
