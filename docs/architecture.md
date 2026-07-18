@@ -1,0 +1,1 @@
+Raw Data -> Pre-processing -> Data Exploration -> Spatial Clustering -> Explainable Artificial Intelligence -> 15-Minute City -> Supervised Learning -> Urban Attractiveness -> Spatial Diagnostics -> Spatial Literacy
